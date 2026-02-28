@@ -73,7 +73,7 @@ export type CellResult = {
 
 export function compareGuess(guess: Player, target: Player): CellResult[] {
   const clubResult: CellResult = {
-    value: guess.club,
+    value: shortenClub(guess.club),
     status: guess.club === target.club ? 'correct' : 'wrong',
   }
 
@@ -84,7 +84,7 @@ export function compareGuess(guess: Player, target: Player): CellResult[] {
   else if (guessContinent === targetContinent) natStatus = 'close'
 
   const natResult: CellResult = {
-    value: guess.nationality,
+    value: shortenNationality(guess.nationality),
     status: natStatus,
   }
 
@@ -133,4 +133,44 @@ export function generateShareText(
   const result = won ? `${guessCount}/8` : 'X/8'
   const rows = emojiGrid.map((row) => row.join('')).join('\n')
   return `Eleven ⚽ — ${date}\nGuess ${result}\n${rows}\neleven.vercel.app`
+}
+
+export function shortenClub(club: string): string {
+  const map: Record<string, string> = {
+    'Arsenal': 'Arsenal',
+    'Aston Villa': 'A. Villa',
+    'Bournemouth': 'Bmouth',
+    'Brentford': 'Brentford',
+    'Brighton': 'Brighton',
+    'Chelsea': 'Chelsea',
+    'Crystal Palace': 'C. Palace',
+    'Everton': 'Everton',
+    'Fulham': 'Fulham',
+    'Ipswich Town': 'Ipswich',
+    'Leicester City': 'Leicester',
+    'Liverpool': 'Liverpool',
+    'Manchester City': 'Man City',
+    'Manchester United': 'Man Utd',
+    'Newcastle United': 'Newcastle',
+    'Nottingham Forest': 'Nott\'m F.',
+    'Southampton': 'S\'oton',
+    'Tottenham': 'Spurs',
+    'West Ham': 'West Ham',
+    'Wolves': 'Wolves',
+  }
+  return map[club] ?? club
+}
+
+export function shortenNationality(nat: string): string {
+  const map: Record<string, string> = {
+    'Argentinian': 'Argentine',
+    'Cameroonian': 'Cameroon',
+    'South Korean': 'S. Korean',
+    'Ecuadorian': 'Ecuador',
+    'Uruguayan': 'Uruguay',
+    'Congolese': 'Congo',
+    'Kosovar': 'Kosovo',
+    'Gabonese': 'Gabon',
+  }
+  return map[nat] ?? nat
 }

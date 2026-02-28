@@ -14,6 +14,7 @@ import {
 
 const MAX_GUESSES = 8
 const COLUMN_HEADERS = ['Club', 'Nationality', 'Position', 'Age', 'Shirt', 'Goals']
+const COLUMN_HEADERS_SHORT = ['Club', 'Nat.', 'Pos.', 'Age', '#', '⚽']
 
 interface GameState {
   guesses: string[]
@@ -55,9 +56,9 @@ function StatusBadge({ result }: { result: CellResult }) {
 
   return (
     <div
-      className={`${bg} flex h-full min-h-[44px] items-center justify-center rounded-md px-1 py-2 text-center text-xs font-medium text-white sm:text-sm`}
+      className={`${bg} flex h-full min-h-[40px] items-center justify-center rounded-md px-0.5 py-1 text-center text-[10px] font-medium text-white sm:min-h-[44px] sm:px-1 sm:py-2 sm:text-xs`}
     >
-      <span className="truncate">
+      <span className="line-clamp-2 leading-tight">
         {result.value}
         {arrow}
       </span>
@@ -208,7 +209,7 @@ export default function GameClient() {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-2xl flex-col items-center px-4 py-6">
+    <div className="mx-auto flex min-h-screen max-w-2xl flex-col items-center px-3 py-4 sm:px-4 sm:py-6">
       {/* Header */}
       <header className="mb-6 text-center">
         <h1
@@ -282,17 +283,18 @@ export default function GameClient() {
       )}
 
       {/* Guess Grid */}
-      <div className="w-full overflow-x-auto">
-        <div className="min-w-[500px]">
+      <div className="w-full">
+        <div className="w-full">
           {/* Column Headers */}
           {guessResults.length > 0 && (
-            <div className="mb-2 grid grid-cols-6 gap-1.5">
-              {COLUMN_HEADERS.map((h) => (
+            <div className="mb-2 grid grid-cols-6 gap-1">
+              {COLUMN_HEADERS_SHORT.map((h, i) => (
                 <div
                   key={h}
-                  className="text-muted text-center text-[10px] font-semibold uppercase tracking-wider sm:text-xs"
+                  className="text-muted text-center text-[9px] font-semibold uppercase tracking-wider sm:text-[10px]"
                 >
-                  {h}
+                  <span className="sm:hidden">{COLUMN_HEADERS_SHORT[i]}</span>
+                  <span className="hidden sm:inline">{COLUMN_HEADERS[i]}</span>
                 </div>
               ))}
             </div>
@@ -302,10 +304,10 @@ export default function GameClient() {
           <div className="flex flex-col gap-1.5">
             {guessResults.map((row, rowIndex) => (
               <div key={rowIndex}>
-                <div className="text-muted mb-0.5 text-[10px] font-medium">
+                <div className="text-muted mb-0.5 text-[10px] font-medium truncate">
                   {guessedNames[rowIndex]}
                 </div>
-                <div className="grid grid-cols-6 gap-1.5">
+                <div className="grid grid-cols-6 gap-1">
                   {row.map((cell, colIndex) => (
                     <div
                       key={colIndex}
